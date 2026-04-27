@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ИХ ЦЭВЭРЛЭГЭЭ ХЯНАЛТЫН ХУУДАС - 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f3f8;
+  --surface: #ffffff;
+  --border: #d2daea;
+  --text: #1a2340;
+  --muted: #6070a0;
+  --accent: #1a4fa8;
+  --accent-light: #e4ecf8;
+  --dark: #111827;
+  --cat-bg: #eaf0fc;
+  --row-alt: #f7f9fd;
+  --shadow: 0 2px 20px rgba(26,67,168,0.07);
+
+  --c-e: #b91c1c;
+  --c-d: #c2410c;
+  --c-c: #a16207;
+  --c-b: #0f766e;
+  --c-a: #15803d;
+
+  --s1: #ef4444;
+  --s2: #f97316;
+  --s3: #eab308;
+  --s4: #22c55e;
+  --s5: #3b82f6;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px 12px 60px;
+  font-size: 13px;
+}
+
+.wrapper { max-width: 980px; margin: 0 auto; }
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--dark);
+  border-radius: 14px 14px 0 0;
+  padding: 24px 28px 20px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.header::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 80% -20%, rgba(58,111,208,0.3) 0%, transparent 60%);
+  pointer-events: none;
+}
+.header-title {
+  font-size: clamp(14px, 3vw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  position: relative;
+}
+.header-title span { color: #60a5fa; }
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 20px;
+  position: relative;
+}
+@media (max-width: 540px) { .fields { grid-template-columns: 1fr; } }
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+.field label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #93c5fd;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.field input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  min-width: 0;
+}
+.field input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* ─── SUMMARY BAR ─── */
+.summary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  display: flex;
+  align-items: stretch;
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+.sum-block {
+  flex: 1 1 80px;
+  padding: 14px 10px 12px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.sum-block:last-child { border-right: none; }
+.sum-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sum-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Ангилал — clean pill */
+.class-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  background: #f1f5ff;
+  color: var(--accent);
+  border: 2px solid currentColor;
+  transition: all 0.3s;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.04em;
+}
+.class-pill .dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+/* Үнэлгээ text */
+.rating-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--accent);
+  transition: color 0.3s;
+  max-width: 110px;
+}
+
+/* color variants */
+.clr-e { color: var(--c-e) !important; background: #fef2f2 !important; }
+.clr-d { color: var(--c-d) !important; background: #fff7ed !important; }
+.clr-c { color: var(--c-c) !important; background: #fefce8 !important; }
+.clr-b { color: var(--c-b) !important; background: #f0fdfa !important; }
+.clr-a { color: var(--c-a) !important; background: #f0fdf4 !important; }
+
+/* ─── TABLE (desktop) ─── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) { .table-wrap { display: none; } }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  background: var(--dark);
+  color: #e2e8f0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 10px 8px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+thead th.th-left { text-align: left; padding-left: 14px; }
+thead th:last-child { border-right: none; }
+.score-sub th { background: #1e2d4e; font-size: 11px; color: #94a3b8; padding: 6px 4px; }
+
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.12s; }
+tbody tr:hover td { background: var(--accent-light) !important; }
+tbody tr:last-child { border-bottom: none; }
+
+td { padding: 8px; vertical-align: middle; }
+td.td-num {
+  text-align: center; width: 36px;
+  color: var(--muted); font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 600;
+}
+td.td-cat {
+  width: 160px; font-size: 11px; font-weight: 700;
+  color: var(--accent); background: var(--cat-bg) !important;
+  border-right: 3px solid var(--accent);
+  padding: 8px 10px; line-height: 1.4;
+}
+td.td-obj { font-size: 12.5px; line-height: 1.45; padding: 8px 12px; }
+tbody tr:nth-child(even) td { background: var(--row-alt); }
+
+td.td-score { width: 44px; text-align: center; padding: 4px 2px; }
+.sb {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid #c8d4e8;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; font-weight: 700;
+  color: #8090b0;
+  transition: all 0.15s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sb:hover { transform: scale(1.15); }
+.sb[data-s="1"]:hover, .sb[data-s="1"].sel { border-color: var(--s1); background: var(--s1); color: #fff; box-shadow: 0 2px 8px rgba(239,68,68,.4); }
+.sb[data-s="2"]:hover, .sb[data-s="2"].sel { border-color: var(--s2); background: var(--s2); color: #fff; box-shadow: 0 2px 8px rgba(249,115,22,.4); }
+.sb[data-s="3"]:hover, .sb[data-s="3"].sel { border-color: var(--s3); background: var(--s3); color: #fff; box-shadow: 0 2px 8px rgba(234,179,8,.4); }
+.sb[data-s="4"]:hover, .sb[data-s="4"].sel { border-color: var(--s4); background: var(--s4); color: #fff; box-shadow: 0 2px 8px rgba(34,197,94,.4); }
+.sb[data-s="5"]:hover, .sb[data-s="5"].sel { border-color: var(--s5); background: var(--s5); color: #fff; box-shadow: 0 2px 8px rgba(59,130,246,.4); }
+
+tfoot td {
+  background: var(--dark) !important;
+  color: #e2e8f0;
+  padding: 12px 8px;
+  font-weight: 700;
+}
+.foot-lbl { text-align: right; padding-right: 12px !important; font-size: 10px; letter-spacing: 0.08em; color: #94a3b8; text-transform: uppercase; }
+.foot-val { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: #60a5fa; }
+
+/* ─── CARDS (mobile) ─── */
+.cards { display: none; margin-bottom: 0; }
+@media (max-width: 640px) { .cards { display: block; } }
+
+.card-cat-header {
+  background: var(--dark);
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  border-radius: 10px 10px 0 0;
+  margin-top: 10px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: none;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  grid-template-rows: auto auto;
+  gap: 4px 8px;
+  padding: 10px 12px;
+  align-items: start;
+}
+.card:last-of-type { border-radius: 0 0 10px 10px; }
+.card-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; font-weight: 600;
+  color: var(--muted); text-align: center;
+  padding-top: 2px;
+}
+.card-obj { font-size: 12.5px; line-height: 1.4; }
+.card-scores {
+  grid-column: 2;
+  display: flex; gap: 6px;
+  padding-top: 6px;
+  flex-wrap: wrap;
+}
+.csb {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 2px solid #c8d4e8;
+  background: transparent;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px; font-weight: 700;
+  color: #8090b0;
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.csb[data-s="1"]:hover, .csb[data-s="1"].sel { border-color: var(--s1); background: var(--s1); color: #fff; }
+.csb[data-s="2"]:hover, .csb[data-s="2"].sel { border-color: var(--s2); background: var(--s2); color: #fff; }
+.csb[data-s="3"]:hover, .csb[data-s="3"].sel { border-color: var(--s3); background: var(--s3); color: #fff; }
+.csb[data-s="4"]:hover, .csb[data-s="4"].sel { border-color: var(--s4); background: var(--s4); color: #fff; }
+.csb[data-s="5"]:hover, .csb[data-s="5"].sel { border-color: var(--s5); background: var(--s5); color: #fff; }
+
+.mobile-footer {
+  display: none;
+  background: var(--dark); color: #60a5fa;
+  text-align: center; padding: 13px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 15px; font-weight: 700;
+  border-radius: 0 0 14px 14px;
+  margin-bottom: 16px;
+}
+@media (max-width: 640px) { .mobile-footer { display: block; } }
+
+/* ─── COMMENT ─── */
+.comment-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.comment-box label {
+  display: block;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 8px;
+}
+.comment-box textarea {
+  width: 100%; min-height: 80px;
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px; font-family: inherit; font-size: 13px;
+  color: var(--text); background: var(--bg); resize: vertical; outline: none;
+  transition: border-color 0.2s;
+}
+.comment-box textarea:focus { border-color: var(--accent); background: #fff; }
+
+/* ─── ACTIONS ─── */
+.actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.btn {
+  padding: 10px 20px; border-radius: 8px; border: none;
+  cursor: pointer; font-family: inherit; font-size: 13px;
+  font-weight: 600; letter-spacing: 0.02em; transition: all 0.18s;
+}
+.btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.btn-print { background: var(--dark); color: #fff; }
+.btn-print:hover { background: #0f1929; }
+.btn-save { background: var(--accent); color: #fff; box-shadow: 0 2px 10px rgba(26,79,168,.25); }
+.btn-save:hover { background: #2563eb; transform: translateY(-1px); }
+
+@media print {
+  body { background: white; padding: 0; }
+  .actions, .cards, .mobile-footer { display: none !important; }
+  .table-wrap { display: block !important; border-radius: 0; }
+  .header { border-radius: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-title">ИХ ЦЭВЭРЛЭГЭЭ ХЯНАЛТЫН ХУУДАС — <span>2026 ОН</span></div>
+  <div class="fields">
+    <div class="field"><label>Огноо</label><input type="date" id="f-date"></div>
+    <div class="field"><label>Салбар</label><input type="text" id="f-branch" placeholder="Салбарын нэр..."></div>
+    <div class="field"><label>Хяналт гүйцэтгэсэн ажилтан</label><input type="text" id="f-inspector" placeholder="Нэр..."></div>
+    <div class="field"><label>Салбарын ажилтан</label><input type="text" id="f-employee" placeholder="Нэр..."></div>
+  </div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+  <div class="sum-block">
+    <div class="sum-lbl">Нийт оноо</div>
+    <div class="sum-val">180</div>
+  </div>
+  <div class="sum-block">
+    <div class="sum-lbl">Авсан оноо</div>
+    <div class="sum-val" id="s-earned">0</div>
+  </div>
+  <div class="sum-block">
+    <div class="sum-lbl">Хувь</div>
+    <div class="sum-val" id="s-pct">0%</div>
+  </div>
+  <div class="sum-block">
+    <div class="sum-lbl">Үнэлгээ</div>
+    <div class="rating-lbl clr-e" id="s-rating">МАШ ӨНДӨР ЭРСДЭЛ</div>
+  </div>
+  <div class="sum-block">
+    <div class="sum-lbl">Ангилал</div>
+    <div class="class-pill clr-e" id="s-class">
+      <span class="dot"></span><span id="s-cls-letter">E</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABLE desktop -->
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="th-left" style="width:36px">№</th>
+        <th class="th-left" style="width:160px">Ажлын үндсэн ангилал</th>
+        <th class="th-left">Цэвэрлэгээ хийх шаардлагатай объект</th>
+        <th colspan="5" style="letter-spacing:.12em">О Н О О</th>
+      </tr>
+      <tr class="score-sub">
+        <th></th><th></th><th></th>
+        <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" class="foot-lbl">Нийт авсан оноо</td>
+        <td colspan="5" class="foot-val" id="foot-val">0</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<!-- CARDS mobile -->
+<div class="cards" id="cards"></div>
+<div class="mobile-footer">Нийт авсан оноо: <span id="mob-val">0</span> / 180</div>
+
+<!-- COMMENT -->
+<div class="comment-box">
+  <label>Тайлбар / Зөвлөмж</label>
+  <textarea id="comments" placeholder="Тайлбар болон зөвлөмжийг энд бичнэ үү..."></textarea>
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+  <button class="btn btn-ghost" onclick="clearAll()">Цэвэрлэх</button>
+  <button class="btn btn-print" onclick="window.print()">🖨 Хэвлэх</button>
+  <button class="btn btn-save" onclick="saveData(event)">💾 Хадгалах</button>
+</div>
+
+</div>
+<script>
+const ITEMS = [
+  { cat:'Гадна талбайн цэвэрлэгээ', obj:'Гадна гишгүүр, шат, довжоо цэвэрлэх' },
+  { cat:null, obj:'Зогсоолын цэвэрлэгээ /өөрийн 50м2 талбайг/' },
+  { cat:null, obj:'Зогсоолын тэмдэглэгээ тодруулах будах' },
+  { cat:null, obj:'Хашаа, хайсны цэвэрлэгээ' },
+  { cat:null, obj:'Дэлгүүрийн гадна хогийн сав, тамхины цэгийн цэвэрлэгээ' },
+  { cat:null, obj:'Гадна хогийн цэг контейнерын цэвэрлэгээ' },
+  { cat:null, obj:'Ногоон байгууламж цэцэгжүүлэлтийн цэвэрлэгээ' },
+  { cat:null, obj:'Гадна талбайн гэрэлтүүлэг цэвэрлэгээ' },
+  { cat:'Худалдааны танхимын цэвэрлэгээ', obj:'Үүдний гишгүүрийн цэвэрлэгээ' },
+  { cat:null, obj:'Үүдний халаагуур тень угааж цэвэрлэх' },
+  { cat:null, obj:'Шалны өнгөлгөө цэвэрлэгээ' },
+  { cat:null, obj:'Хана, багана, цэвэрлэгээ' },
+  { cat:null, obj:'Шилэн хаалга, шилэн хаалт, цонхны цэвэрлэгээ' },
+  { cat:null, obj:'Галын хорны цэвэрлэгээ' },
+  { cat:null, obj:'Хогийн савны /дотор, гадна/ цэвэрлэгээ' },
+  { cat:null, obj:'Урсдаг шат, төмөр шат, чулуун шатнуудын цэвэрлэгээ' },
+  { cat:null, obj:'Орох хэсгийн шилэн хаалт, тээшний цэвэрлэгээ' },
+  { cat:null, obj:'Кассын орчмын их цэвэрлэгээ' },
+  { cat:null, obj:'Гондоло, тусгай өрөлтүүдийн тавцан тавиур доод хэсгийн цэвэрлэгээ' },
+  { cat:null, obj:'Тасгийн тавиурын хөл, лангууны тоос, барааны тоос, тасгийн багана сойздож угааж цэвэрлэх' },
+  { cat:null, obj:'Тоног төхөөрөмжийн цэвэрлэгээ' },
+  { cat:null, obj:'Түрээсийн тасгуудын цэвэрлэгээ' },
+  { cat:null, obj:'Хоол үйлчилгээний талбайн цэвэрлэгээ' },
+  { cat:'Сагс тэрэг', obj:'Сагс тэрэгний цэвэрлэгээ' },
+  { cat:'Ариун цэврийн өрөөний цэвэрлэгээ', obj:'Шал цэвэрлэгээ' },
+  { cat:null, obj:'Хана, хаалганы цэвэрлэгээ' },
+  { cat:null, obj:'Агааржуулалтын цэвэрлэгээ' },
+  { cat:null, obj:'Суултуур болон босоо писаур гадна дотор цэвэрлэгээ' },
+  { cat:null, obj:'Угаалтуурын цэвэрлэгээ' },
+  { cat:null, obj:'Хогийн савны /дотор, гадна/ цэвэрлэгээ' },
+  { cat:null, obj:'Санамж бүрэн наах' },
+  { cat:'Өрөөний цэвэрлэгээ', obj:'Ажилчдын амралтын өрөөний цэвэрлэгээ' },
+  { cat:null, obj:'Ажилчдын хувцас солих өрөөний цэвэрлэгээ' },
+  { cat:null, obj:'ЗБ, Ахлах касс, Камерын өрөөний цэвэрлэгээ' },
+  { cat:null, obj:'Оффисын өрөөний цэвэрлэгээ' },
+  { cat:null, obj:'Няравын өрөө болон бараа олгох хэсгийн цэвэрлэгээ' },
+];
+
+const TOTAL = ITEMS.length * 5;
+const scores = new Array(ITEMS.length).fill(0);
+
+const RATINGS = [
+  { min:90, label:'МАШ САЙН',          cls:'a' },
+  { min:75, label:'САЙН',              cls:'b' },
+  { min:60, label:'ДУНДАЖ ЭРСДЭЛ',    cls:'c' },
+  { min:40, label:'ӨНДӨР ЭРСДЭЛ',     cls:'d' },
+  { min: 0, label:'МАШ ӨНДӨР ЭРСДЭЛ', cls:'e' },
+];
+
+function getR(pct) {
+  return RATINGS.find(r => pct >= r.min) || RATINGS[RATINGS.length-1];
+}
+
+function updateUI() {
+  const earned = scores.reduce((a,b)=>a+b,0);
+  const pct = Math.round(earned / TOTAL * 100);
+  const r = getR(pct);
+
+  document.getElementById('s-earned').textContent = earned;
+  document.getElementById('s-pct').textContent = pct + '%';
+  document.getElementById('foot-val').textContent = earned;
+  document.getElementById('mob-val').textContent = earned;
+
+  const rEl = document.getElementById('s-rating');
+  rEl.textContent = r.label;
+  rEl.className = 'rating-lbl clr-' + r.cls;
+
+  const pill = document.getElementById('s-class');
+  pill.className = 'class-pill clr-' + r.cls;
+  document.getElementById('s-cls-letter').textContent = r.cls.toUpperCase();
+}
+
+function setScore(i, s) {
+  scores[i] = scores[i] === s ? 0 : s;
+  for (let x=1;x<=5;x++) {
+    const d = document.getElementById(`d-${i}-${x}`);
+    const m = document.getElementById(`m-${i}-${x}`);
+    const on = x === scores[i];
+    if (d) d.classList.toggle('sel', on);
+    if (m) m.classList.toggle('sel', on);
+  }
+  updateUI();
+}
+
+function buildDesktop() {
+  const tbody = document.getElementById('tbody');
+  let lastCat = null;
+  ITEMS.forEach((item,i) => {
+    const catTd = (item.cat && item.cat !== lastCat)
+      ? `<td class="td-cat">${item.cat}</td>`
+      : `<td class="td-cat"></td>`;
+    if (item.cat) lastCat = item.cat;
+    const scoreTds = [1,2,3,4,5].map(s =>
+      `<td class="td-score"><button id="d-${i}-${s}" class="sb" data-s="${s}" onclick="setScore(${i},${s})">${s}</button></td>`
+    ).join('');
+    tbody.innerHTML += `<tr><td class="td-num">${i+1}</td>${catTd}<td class="td-obj">${item.obj}</td>${scoreTds}</tr>`;
+  });
+}
+
+function buildCards() {
+  const wrap = document.getElementById('cards');
+  let lastCat = null;
+  ITEMS.forEach((item,i) => {
+    if (item.cat && item.cat !== lastCat) {
+      wrap.innerHTML += `<div class="card-cat-header">${item.cat}</div>`;
+      lastCat = item.cat;
+    }
+    const btns = [1,2,3,4,5].map(s =>
+      `<button id="m-${i}-${s}" class="csb" data-s="${s}" onclick="setScore(${i},${s})">${s}</button>`
+    ).join('');
+    wrap.innerHTML += `
+      <div class="card">
+        <div class="card-num">${i+1}</div>
+        <div class="card-obj">${item.obj}</div>
+        <div class="card-scores">${btns}</div>
+      </div>`;
+  });
+}
+
+function clearAll() {
+  if (!confirm('Бүх оноог цэвэрлэх үү?')) return;
+  scores.fill(0);
+  document.querySelectorAll('.sb,.csb').forEach(b => b.classList.remove('sel'));
+  updateUI();
+}
+
+function saveData(e) {
+  const data = {
+    date: document.getElementById('f-date').value,
+    branch: document.getElementById('f-branch').value,
+    inspector: document.getElementById('f-inspector').value,
+    employee: document.getElementById('f-employee').value,
+    comments: document.getElementById('comments').value,
+    scores: [...scores],
+    at: new Date().toISOString(),
+  };
+  localStorage.setItem('tseverlege_2026', JSON.stringify(data));
+  const btn = e.currentTarget;
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Хадгалагдлаа';
+  btn.style.background = '#15803d';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2200);
+}
+
+function loadSaved() {
+  try {
+    const d = JSON.parse(localStorage.getItem('tseverlege_2026') || 'null');
+    if (!d) return;
+    if (d.date) document.getElementById('f-date').value = d.date;
+    if (d.branch) document.getElementById('f-branch').value = d.branch;
+    if (d.inspector) document.getElementById('f-inspector').value = d.inspector;
+    if (d.employee) document.getElementById('f-employee').value = d.employee;
+    if (d.comments) document.getElementById('comments').value = d.comments;
+    if (d.scores) d.scores.forEach((s,i) => { if (s>0) setScore(i,s); });
+  } catch(e) {}
+}
+
+buildDesktop();
+buildCards();
+updateUI();
+loadSaved();
+</script>
+</body>
+</html>
